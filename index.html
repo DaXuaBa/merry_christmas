@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Một món quà Giáng sinh dành riêng cho người anh thương.">
+<meta name="theme-color" content="#FFC0CB">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d94f85' d='M16 28 4 16C-3 7 8 0 16 8 24 0 35 7 28 16Z'/%3E%3C/svg%3E">
+<title>Christmas Love</title>
+<style>
+:root{color-scheme:dark;--text:#fff5f8;--primary:#ffc0cb;--secondary:#ffd6e7;--accent:#f7dda4;--background:#6e244a;--muted:#e2b6c8;--line:#ffd6e739;--serif:Georgia,'Times New Roman',serif;--ui:system-ui,sans-serif;--header:calc(78px + env(safe-area-inset-top));--dock:calc(90px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);font-family:var(--ui);background:#1a1021}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.shell{position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100dvh;background:radial-gradient(ellipse at 50% 44%,#762c54 0%,transparent 52%),radial-gradient(ellipse at 78% 81%,#522640,transparent 50%),linear-gradient(150deg,#1d1227,#34182e 52%,#1b1224)}
+.shell:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 25%,#160e20a0 100%);z-index:1}
+.header{position:absolute;z-index:5;top:0;left:0;right:0;min-height:var(--header);padding:env(safe-area-inset-top) max(5vw,env(safe-area-inset-right)) 0 max(5vw,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--secondary);font-family:var(--serif);font-size:18px;letter-spacing:.01em}
+.brand span:first-child{border:1px solid var(--line);width:39px;height:39px;display:grid;place-items:center;border-radius:50%;font-size:23px;color:var(--accent)}
+.tools,.viewer-controls{display:flex;align-items:center;gap:8px}
+.icon,.pill{min-width:44px;min-height:44px;border:1px solid var(--line);background:#2f1830b5;border-radius:999px;padding:0 13px;display:inline-grid;place-items:center;transition:background .2s}
+.icon:hover,.pill:hover{background:#753653}
+.music .note{font-size:18px}.music[aria-pressed=true] .note{animation:note 1.3s ease-in-out infinite alternate}
+@keyframes note{to{transform:translateY(-3px) rotate(12deg)}}
+#sky,.stage,.field,.gesture{position:absolute;inset:0;width:100%;height:100%}
+#sky{pointer-events:none}
+.stage{z-index:2}
+.field{z-index:1;pointer-events:none;overflow:hidden}
+.gesture{touch-action:none;z-index:0}
+.copy{position:absolute;z-index:3;text-align:center;pointer-events:none;left:50%;top:45%;transform:translate(-50%,-50%);width:min(640px,88vw)}
+.copy h1{font:normal clamp(64px,9vw,136px)/.81 var(--serif);letter-spacing:-.075em;margin:20px 0 22px;text-shadow:0 8px 46px #210c2b9c}
+.copy h1 em{font-weight:400;color:var(--primary)}
+.copy p,.scene-copy p{margin:0 auto;color:var(--muted);font-size:clamp(13px,1.35vw,16px);line-height:1.65;max-width:40ch}
+.kicker{font-size:10px;letter-spacing:.29em;text-transform:uppercase;color:var(--accent);font-weight:650}
+.rule{width:120px;display:flex;align-items:center;gap:12px;margin:0 auto 22px;color:var(--accent);font-size:15px}
+.rule:before,.rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#f7dda480)}
+.rule:after{transform:rotate(180deg)}
+.hint{position:absolute;bottom:calc(var(--dock) + 14px);left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.045em;color:var(--muted);white-space:nowrap;pointer-events:none}
+.slot{position:absolute;left:0;top:0;will-change:transform;transform-origin:center;pointer-events:none}
+.postcard{border:1px solid #fffaf6;border-radius:5px;background:#fff1e9;color:#763c51;box-shadow:0 12px 36px #18091f78,0 0 20px #ffc0cb2e;padding:7px 7px 4px;width:150px}
+.no-glow .postcard{box-shadow:0 10px 24px #18091f78}
+.field .postcard{pointer-events:auto;touch-action:none}
+.photo{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:2px;background:#8d5071}
+.field .photo{height:auto;max-height:180px;object-fit:contain;background:#fff1e9}
+.postcard small{display:block;margin-top:4px;text-align:center;font:500 10px var(--ui);letter-spacing:.03em}
+.message{width:200px;text-align:center;font:500 17px/1.26 var(--ui);color:var(--secondary);text-shadow:0 0 18px #ff9fcb99,0 2px 5px #210e23}
+.message.featured{font-size:22px;font-weight:650;color:var(--accent)}
+.no-glow .message{text-shadow:none}
+.scene-copy{text-align:center;padding:0 20px;position:relative}
+.scene-copy h2{font:italic normal clamp(37px,6vw,75px)/1.06 var(--serif);letter-spacing:-.045em;margin:10px 0 10px}
+#tree .scene-copy{position:absolute;inset:auto 0 calc(var(--dock) + 8px);pointer-events:none}
+.dock{position:absolute;z-index:6;bottom:calc(17px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;max-width:calc(100% - 20px);padding:5px;border:1px solid var(--line);background:#28182de6;backdrop-filter:blur(16px);border-radius:100px;box-shadow:0 12px 42px #180f22a0}
+.dock button{min-height:48px;min-width:clamp(68px,12vw,120px);display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;border:0;background:none;border-radius:100px;color:var(--muted);white-space:nowrap;font-size:12px}
+.dock button[aria-current=true]{background:#713652;color:var(--text)}
+.dock button:hover{background:#61324d}
+.dock .nav-icon{color:var(--accent);font-size:18px}
+.scroll-scene{overflow:auto;overscroll-behavior:contain;padding:calc(var(--header) + 15px) 0 var(--dock)}
+.gallery{margin:32px auto 20px;width:min(1050px,88vw);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 19px;padding:8px}
+.gallery .postcard{align-self:center;width:100%;transform:rotate(var(--tilt));animation:arrive .55s both;animation-delay:var(--delay);transition:transform .25s,box-shadow .25s}
+.gallery .postcard:hover,.gallery .postcard:focus-visible{transform:translateY(-5px) scale(1.04);z-index:1}
+.gallery .postcard small{padding:6px}
+@keyframes arrive{from{opacity:0;translate:0 15px}}
+.letter-stage{position:absolute;inset:var(--header) 0 var(--dock);display:grid;align-content:center;justify-items:center;gap:clamp(16px,5vh,46px);padding:10px 16px}
+.envelope{position:relative;width:min(330px,78vw);aspect-ratio:1.58;border:0;background:#e5a0b7;border-radius:8px;box-shadow:0 18px 65px #1b0b23bb;perspective:700px;color:#792846}
+.envelope:before,.envelope:after,.flap{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.envelope:before{background:#fff0eb;inset:8% 9%;transition:transform .58s}
+.envelope:after{background:linear-gradient(135deg,#ffdce2,#eda5bc);clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%)}
+.flap{background:linear-gradient(155deg,#ffe6ec,#e9a8be);clip-path:polygon(0 0,100% 0,50% 67%);transform-origin:50% 0;transition:transform .48s}
+.seal{position:absolute;z-index:2;left:50%;top:53%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 22%,#e885a6,#a33c63);color:#fff1ed;width:48px;height:48px;display:grid;place-items:center;font-size:23px;box-shadow:0 4px 10px #8a375e70}
+.envelope.open .flap{transform:rotateX(165deg)}
+.envelope.open:before{transform:translateY(-48%)}
+.open-label{font-size:13px;color:var(--accent)}
+dialog{border:1px solid var(--line);padding:0;color:var(--text);border-radius:18px;max-width:calc(100vw - 24px);max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);background:#28182d;overflow:auto}
+dialog::backdrop{background:#170d20ca;backdrop-filter:blur(8px)}
+dialog[open]{animation:dialog-in .35s both}
+@keyframes dialog-in{from{opacity:0;transform:translateY(22px) scale(.98)}}
+#letter-dialog{width:min(610px,calc(100vw - 24px));background:#fff6f2}.letter-paper{width:100%;padding:clamp(22px,6vw,52px);background:linear-gradient(145deg,#fff6f2,#ffdfeb);color:#50233b;font:16px/1.65 var(--ui)}
+.letter-paper h2{font-family:var(--ui);font-size:clamp(24px,5vw,39px);font-style:italic;line-height:1.05;margin:14px 40px 20px 0}
+.letter-paper p{margin:.85em 0}
+.letter-paper .icon{position:absolute;top:10px;right:10px;background:#792f50;color:#fff}
+.viewer{width:min(900px,calc(100vw - 24px));padding:12px}
+.viewer header,.viewer footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px}
+.viewer figure{margin:8px 0;display:grid;place-items:center;touch-action:pan-y}
+.viewer img{display:block;width:100%;height:min(65vh,650px);height:min(65dvh,650px);object-fit:contain}
+.viewer.expanded{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.viewer.expanded img{height:calc(100vh - 138px);height:calc(100dvh - 138px)}.viewer figcaption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.viewer footer{justify-content:center}
+.swap{animation:arrive .27s both}
+.stage:not([hidden]){animation:scene-in .48s both}
+@keyframes scene-in{from{opacity:0;filter:blur(5px)}}
+@media(max-width:650px){
+  :root{--header:calc(62px + env(safe-area-inset-top));--dock:calc(82px + env(safe-area-inset-bottom))}
+  .dock button{flex-direction:column;gap:2px;font-size:10px;min-width:65px;padding:0 8px}
+  .brand{font-size:16px}.brand span:first-child{width:34px;height:34px}
+  .copy{top:46%}.copy h1{margin:15px 0 18px}.message{font-size:18px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 13px}
+  .hint{bottom:calc(var(--dock) + 8px)}
+}
+@media(max-height:475px) and (orientation:landscape){
+  :root{--header:54px;--dock:65px}.copy h1{font-size:65px}.copy{top:46%}
+  .hint{display:none}.dock{bottom:8px}.letter-stage{gap:12px}.envelope{width:180px}
+  .scene-copy h2{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}
+.couple{display:flex;align-items:center;justify-content:center;gap:.55em;margin-bottom:12px;font:500 clamp(15px,4.3vw,21px)/1.4 var(--ui);color:var(--text);text-shadow:0 2px 9px #361329}
+.couple .heart{font:1.25em/1 Arial,sans-serif;color:#ff92b7;text-shadow:0 0 12px #ff629590}
+@media(max-height:475px){.couple{margin-bottom:5px;font-size:15px}.copy .rule{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="header">
+    <div class="brand"><span aria-hidden="true">♡</span><span id="brand-title">Christmas Love</span></div>
+    <div class="tools">
+      <button class="icon music" id="music-toggle" type="button" aria-pressed="false" aria-label="Bật nhạc" hidden><span class="note" aria-hidden="true">♫</span></button>
+      <button class="icon" id="fullscreen" type="button" aria-label="Toàn màn hình" hidden>⛶</button>
+    </div>
+  </header>
+  <section class="stage" id="infinite" aria-labelledby="infinite-title">
+    <div class="gesture" id="love-gesture"></div>
+    <div class="field" id="field"></div>
+    <div class="copy">
+      <span class="kicker" id="infinite-kicker"></span>
+      <h1 id="infinite-title"></h1>
+      <div class="rule" aria-hidden="true">✦</div>
+      <div class="couple"><span id="first-name"></span><span class="heart" aria-label="yêu">♥</span><span id="second-name"></span></div>
+      <p id="infinite-subtitle"></p>
+    </div>
+    <div class="hint" id="infinite-hint">Kéo để ngắm · Chạm ảnh để xem</div>
+  </section>
+  <section class="stage" id="tree" aria-labelledby="tree-title" hidden>
+    <div class="gesture" id="tree-gesture"></div>
+    <div class="scene-copy"><h2 id="tree-title"></h2><p id="tree-subtitle"></p></div>
+  </section>
+  <section class="stage" id="letter" aria-labelledby="letter-title" hidden>
+    <div class="letter-stage">
+      <div class="scene-copy"><span class="kicker" id="letter-kicker"></span><h2 id="letter-title"></h2></div>
+      <button type="button" class="envelope" id="envelope" aria-label="Mở thư tình" aria-haspopup="dialog"><span class="flap"></span><span class="seal" aria-hidden="true">♥</span></button>
+      <span class="open-label">Chạm vào phong bì để mở thư</span>
+    </div>
+  </section>
+  <section class="stage scroll-scene" id="memories" aria-labelledby="memories-title" hidden>
+    <div class="scene-copy"><h2 id="memories-title"></h2><p id="memories-subtitle"></p></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+  <nav class="dock" aria-label="Bốn không gian">
+    <button type="button" data-scene="infinite" aria-current="true"><span class="nav-icon" aria-hidden="true">♡</span>Tình yêu</button>
+    <button type="button" data-scene="tree"><span class="nav-icon" aria-hidden="true">🎄</span>Giáng sinh</button>
+    <button type="button" data-scene="letter"><span class="nav-icon" aria-hidden="true">✉</span>Thư tình</button>
+    <button type="button" data-scene="memories"><span class="nav-icon" aria-hidden="true">▣</span>Kỷ niệm</button>
+  </nav>
+</main>
+<dialog id="letter-dialog" aria-labelledby="paper-title">
+  <article class="letter-paper">
+    <button class="icon" type="button" id="close-letter" aria-label="Đóng thư">×</button>
+    <h2 id="paper-title"></h2><div id="paper-body"></div>
+  </article>
+</dialog>
+<dialog class="viewer" id="viewer" aria-label="Xem ảnh kỷ niệm">
+  <header><output id="photo-index" aria-live="polite"></output><div class="viewer-controls"><button class="icon" id="viewer-fullscreen" type="button" aria-label="Ảnh toàn màn hình" hidden>⛶</button><button class="icon" id="close-viewer" type="button" aria-label="Đóng ảnh">×</button></div></header>
+  <figure id="viewer-figure"><img id="viewer-image" alt=""><figcaption id="viewer-caption"></figcaption></figure>
+  <footer><button class="icon" id="previous" type="button" aria-label="Ảnh trước">←</button><button class="pill" id="slideshow" type="button" aria-pressed="false">Trình chiếu</button><button class="icon" id="next" type="button" aria-label="Ảnh sau">→</button></footer>
+</dialog>
+<audio id="music" preload="none"></audio>
+<script>
+// CẤU HÌNH. Thêm ảnh vào images/ và nhạc vào music/. Có thể thay tên, lời nhắn và nội dung thư ở đây.
+const CONFIG = {
+  siteTitle: "Christmas Love",
+  coupleNames: ["Quỳnh Anh", "Xuân Bách"],
+  photoCaption: "Merry christmas",
+  recipientName: "",
+  senderName: "",
+  defaultScene: "infinite",
+  imageCount: 20,
+  imageFolder: "./images/",
+  imageExtension: ".jpg",
+  customImages: [], // Ví dụ: ["./images/anh-dau.jpg", "./images/anh-hai.jpg"]
+  musicPath: "./music/love.mp3",
+  musicVolume: 0.35,
+  musicLoop: true,
+  slideshowSeconds: 4.2,
+  theme: {primary:"#FFC0CB", secondary:"#FFD6E7", accent:"#F7DDA4", text:"#FFF5F8", background:"#6E244A"},
+  scenes: {
+    infinite: {title:"Infinite Love", kicker:"Our Infinite Memories", subtitle:"Mong mùa nào mình cũng có nhau."},
+    tree: {title:"Merry Christmas, My Love", subtitle:"Mong mùa Giáng sinh nào, chúng mình cũng có nhau."},
+    letter: {title:"Gửi người anh thương", kicker:"Love Letter"},
+    memories: {title:"Our Beautiful Memories", subtitle:"Mỗi bức ảnh là một khoảnh khắc anh muốn giữ lại mãi mãi."}
+  },
+  loveMessages: [
+  "Anh yêu em ❤️",
+  "Giáng sinh an lành, tình yêu của anh.",
+  "Mong mùa nào mình cũng có nhau.",
+  "Gửi em một cái ôm đêm Noel.",
+  "Mãi bên nhau nhé!",
+  "Cảm ơn em đã đến bên anh.",
+  "Em là món quà tuyệt vời nhất.",
+  "Thế giới của anh đẹp hơn khi có em.",
+  "Thương em hơn cả những gì anh nói.",
+  "Chỉ cần là em, bao lâu anh cũng đợi.",
+  "Bình yên của anh là được ở bên em.",
+  "Muốn cùng em đi qua mọi mùa Giáng sinh.",
+  "Em là ngoại lệ duy nhất của anh.",
+  "Gặp được em là điều may mắn nhất.",
+  "Anh thích mọi khoảnh khắc có em.",
+  "Ngoài trời lạnh, nhưng bên em thật ấm áp.",
+  "Mong nụ cười luôn ở trên môi em.",
+  "Hôm nay, ngày mai và cả sau này.",
+  "Một đời dài, chỉ mong có em.",
+  "Giữa triệu người, anh vẫn chọn em.",
+  "Em là điều dịu dàng nhất trong lòng anh.",
+  "All I want for Christmas is you.",
+  "You are my favorite person.",
+  "Merry Christmas, my love! 🎄",
+  "Yêu em đến vô tận ∞"
+],
+  featuredMessages: [0,24],
+  letter: {
+    greeting: "Gửi người anh thương,",
+    paragraphs: ["Giáng sinh năm nay, anh không mong điều gì quá lớn lao. Anh chỉ mong em luôn vui vẻ, bình an và giữ mãi nụ cười mà anh yêu thương.","Cảm ơn em vì đã xuất hiện, vì những khoảnh khắc giản dị nhưng thật đẹp mà chúng mình đã có cùng nhau.","Anh mong rằng không chỉ mùa Giáng sinh này, mà cả những mùa Giáng sinh sau nữa, chúng mình vẫn có thể ở bên nhau, cùng chia sẻ niềm vui, những câu chuyện nhỏ và những điều bình dị trong cuộc sống.","Nếu có một điều ước dành cho đêm Noel, anh sẽ ước rằng em luôn hạnh phúc và tình yêu của chúng mình sẽ ngày càng đẹp hơn.","Món quà nhỏ này là nơi anh lưu giữ những hình ảnh, những kỷ niệm và những lời yêu thương muốn dành riêng cho em.","Merry Christmas, my love!","Thương em rất nhiều. ❤️"]
+  },
+  effects: {snow:true, hearts:true, glow:true, bokeh:true, parallax:true, infiniteMotion:true},
+  // Tốc độ rơi và tiến theo chiều sâu tính bằng đơn vị 3D/giây. Góc xoay tính bằng radian/giây.
+  motion: {fallSpeed:0.20, depthSpeed:0.57, rotationSpeed:0.21, autoCameraMotion:true},
+  density: {photos:8, messages:10, atmosphere:145, treeParticles:2450},
+  quality: "auto" // auto, low, high
+};
+
+const $ = id => document.getElementById(id);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const TAU = Math.PI * 2;
+const number = i => String(i + 1).padStart(2, "0");
+function randomGenerator(seed) {
+  return () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+}
+const random = randomGenerator(241225);
+const mediaMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let reduced = mediaMotion.matches;
+let low = CONFIG.quality === "low" || (CONFIG.quality === "auto" &&
+  ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4));
+let scene = CONFIG.defaultScene;
+let width = 0, height = 0, pixelRatio = 1, frame = 0, lastTime = 0, elapsed = 0, entryTime = 0;
+let slotClock = 0, badFrames = 0, measuredFrames = 0, staticDirty = true;
+const camera = {x:0,y:0,zoom:1,targetX:0,targetY:0,targetZoom:1,lastInput:-100};
+const shell = document.querySelector(".shell");
+const canvas = $("sky");
+canvas.addEventListener("contextrestored",()=>resize());
+const ctx = canvas.getContext("2d", {alpha:true});
+document.title = CONFIG.siteTitle;
+$("first-name").textContent = CONFIG.coupleNames[0];
+$("second-name").textContent = CONFIG.coupleNames[1];
+$("brand-title").textContent = CONFIG.siteTitle;
+for (const [key,value] of Object.entries(CONFIG.theme)) document.documentElement.style.setProperty("--" + key, value);
+shell.classList.toggle("no-glow", !CONFIG.effects.glow);
+for (const [key, copy] of Object.entries(CONFIG.scenes)) {
+  for (const [part, value] of Object.entries(copy)) {
+    const element = $(key + "-" + part);
+    if (element) element.textContent = value;
+  }
+}
+const title = $("infinite-title");
+const titleSpace = CONFIG.scenes.infinite.title.lastIndexOf(" ");
+if (titleSpace > 0) {
+  const emphasis = document.createElement("em");
+  emphasis.textContent = CONFIG.scenes.infinite.title.slice(titleSpace + 1);
+  title.replaceChildren(CONFIG.scenes.infinite.title.slice(0,titleSpace), document.createElement("br"), emphasis);
+}
+$("paper-title").textContent = CONFIG.recipientName ? "Gửi " + CONFIG.recipientName + "," : CONFIG.letter.greeting;
+for (const line of [...CONFIG.letter.paragraphs, CONFIG.senderName].filter(Boolean)) {
+  const paragraph = document.createElement("p");
+  paragraph.textContent = line;
+  $("paper-body").append(paragraph);
+}
+
+// Bưu ảnh vẽ tại chỗ, không phụ thuộc mạng. Chỉ tạo một lần cho từng vị trí cần hiển thị.
+const palettes = [
+  ["#281c3f","#ad6485","#ffd1be","#472846","#261f3c"],
+  ["#322446","#8f658f","#e9b1b9","#624064","#352848"],
+  ["#35263c","#ad727d","#ffd7af","#76506e","#473449"],
+  ["#222c45","#6f6f97","#eab7bd","#534d75","#29324d"],
+  ["#472744","#a45278","#ffc7c6","#723c5f","#42263e"],
+  ["#393343","#9b7886","#ffddbb","#76596f","#46364c"]
+];
+function postcardArt(index) {
+  const art = document.createElement("canvas");
+  art.width = 400; art.height = 320;
+  const paint = art.getContext("2d");
+  const rng = randomGenerator(1903 + index * 8519);
+  const [night,dusk,light,mountain,forest] = palettes[index % palettes.length];
+  const horizon = paint.createLinearGradient(0,0,0,320);
+  horizon.addColorStop(0, night); horizon.addColorStop(.56,dusk); horizon.addColorStop(1,light);
+  paint.fillStyle = horizon; paint.fillRect(0,0,400,320);
+  const moonX = 68 + rng() * 264, moonY = 58 + rng() * 60;
+  const glow = paint.createRadialGradient(moonX,moonY,10,moonX,moonY,80);
+  glow.addColorStop(0,light + "8a"); glow.addColorStop(1,light + "00");
+  paint.fillStyle = glow; paint.fillRect(0,0,400,260);
+  paint.fillStyle = light;
+  paint.beginPath(); paint.arc(moonX,moonY,16 + rng()*15,0,TAU); paint.fill();
+  for (let i=0;i<85;i++) {
+    paint.globalAlpha = .15 + rng()*.55;
+    paint.fillRect(rng()*400,rng()*240,.6+rng()*1.5,.6+rng()*1.5);
+  }
+  paint.globalAlpha = 1;
+  for (let layer=0;layer<3;layer++) {
+    paint.fillStyle = [light + "75",mountain,forest][layer];
+    paint.beginPath(); paint.moveTo(-10,330);
+    for (let x=-10;x<=430;x+=22) {
+      const y = 144 + layer*43 + Math.sin(x*.017+index+layer*2)*29 + rng()*(layer===0?38:26);
+      paint.lineTo(x,y);
+    }
+    paint.lineTo(430,330); paint.closePath(); paint.fill();
+  }
+  for (let i=0;i<31;i++) {
+    const x = rng()*400, y = 247+rng()*84, size = 9+rng()*47;
+    paint.fillStyle = i%5===0 ? mountain : night;
+    for (let tier=0;tier<3;tier++) {
+      const top=y-size+tier*size*.2;
+      const half=size*(.16+tier*.07);
+      paint.beginPath(); paint.moveTo(x,top); paint.lineTo(x-half,top+size*.53); paint.lineTo(x+half,top+size*.53); paint.fill();
+    }
+  }
+  return art.toDataURL("image/jpeg",.83);
+}
+const imagePaths = CONFIG.customImages.length ? CONFIG.customImages :
+  Array.from({length:CONFIG.imageCount}, (_,i) => CONFIG.imageFolder + number(i) + CONFIG.imageExtension);
+// Xáo trộn một lần khi tải trang để thứ tự vuốt khớp với album.
+const photos = shuffledIndices(imagePaths.length).map((source,i) => ({path:imagePaths[source],i,art:"",status:"idle",width:400,height:320,views:new Set()}));
+function placeholder(photo) {
+  return photo.art || (photo.art = postcardArt(photo.i));
+}
+let inFlight = 0;
+const loadQueue = [];
+function loadPhoto(photo, urgent=false) {
+  if (photo.status !== "idle") return;
+  photo.status = "queued";
+  if (urgent) loadQueue.unshift(photo);
+  else loadQueue.push(photo);
+  drainPhotoQueue();
+}
+function drainPhotoQueue() {
+  while (inFlight < 3 && loadQueue.length) {
+    const photo = loadQueue.shift();
+    inFlight++;
+    const image = new Image();
+    image.decoding = "async";
+    image.onload = () => {
+      photo.status = "ready";
+      photo.width = image.naturalWidth; photo.height = image.naturalHeight;
+      for (const view of photo.views) paintPhoto(view,photo);
+      inFlight--;
+      drainPhotoQueue();
+    };
+    image.onerror = () => {
+      photo.status = "missing";
+      inFlight--;
+      drainPhotoQueue();
+    };
+    image.src = photo.path;
+  }
+}
+function paintPhoto(image,photo) {
+  image.src = photo.status === "ready" ? photo.path : placeholder(photo);
+  image.alt = photo.status === "ready" ? "Ảnh kỷ niệm " + number(photo.i) : "Bưu ảnh mùa đông " + number(photo.i);
+  if (image.closest(".field")) image.parentElement.style.width = 16 + Math.min(134,180*photo.width/photo.height) + "px";
+  image.style.aspectRatio = photo.width + " / " + photo.height;
+}
+function bindPhoto(image,photo) {
+  if (image.photo) image.photo.views.delete(image);
+  image.photo = photo;
+  photo.views.add(image);
+  paintPhoto(image,photo);
+  loadPhoto(photo,true);
+}
+function makeCard() {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "postcard";
+  const image = document.createElement("img");
+  image.className = "photo";
+  image.draggable = false;
+  const caption = document.createElement("small");
+  caption.setAttribute("aria-hidden","true");
+  button.append(image,caption);
+  button.addEventListener("click", event => {
+    if (event.detail && performance.now() < suppressClickUntil) return;
+    openViewer(image.photo.i);
+  });
+  return {button,image,caption};
+}
+function setCard(card, photo) {
+  card.caption.textContent = CONFIG.photoCaption;
+  card.button.setAttribute("aria-label","Xem kỷ niệm " + number(photo.i));
+  bindPhoto(card.image,photo);
+}
+let galleryBuilt = false;
+function buildGallery() {
+  if (galleryBuilt) return;
+  galleryBuilt = true;
+  const fragment = document.createDocumentFragment();
+  const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      const card = entry.target.galleryCard;
+      setCard(card,card.photo);
+      observer.unobserve(entry.target);
+    }
+  }, {root:$("memories"), rootMargin:"240px"}) : null;
+  for (const photo of photos) {
+    const card = makeCard();
+    card.photo = photo;
+    card.image.photo = photo;
+    card.caption.textContent = CONFIG.photoCaption;
+    card.button.setAttribute("aria-label","Xem kỷ niệm " + number(photo.i));
+    card.button.style.setProperty("--tilt", ((photo.i % 5) - 2) * 1.55 + "deg");
+    card.button.style.setProperty("--delay", Math.min(photo.i,12)*.045 + "s");
+    card.button.galleryCard = card;
+    fragment.append(card.button);
+    if (observer) observer.observe(card.button);
+    else setCard(card,photo);
+  }
+  $("gallery").append(fragment);
+}
+
+// Các bưu ảnh và lời nhắn dùng cùng một camera phối cảnh. Mỗi vật thể có tọa độ XYZ riêng.
+const FAR = 12, NEAR = 4;
+const slots = [];
+function shuffledIndices(length) {
+  const items = Array.from({length},(_,i)=>i);
+  for (let i=length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [items[i],items[j]] = [items[j],items[i]];
+  }
+  return items;
+}
+function deck(length) {
+  let items = shuffledIndices(length), last = -1;
+  return () => {
+    if (!items.length) {
+      items = shuffledIndices(length);
+      if (length > 1 && items.at(-1) === last) [items[0],items[length-1]] = [items[length-1],items[0]];
+    }
+    last = items.pop();
+    return last;
+  };
+}
+const nextPhoto = deck(photos.length);
+const nextMessage = deck(CONFIG.loveMessages.length);
+function setSlotContent(slot) {
+  if (slot.card) {
+    setCard(slot.card,photos[nextPhoto()]);
+  } else {
+    const index = nextMessage();
+    slot.node.textContent = CONFIG.loveMessages[index];
+    slot.node.classList.toggle("featured", CONFIG.featuredMessages.includes(index));
+    slot.node.style.color = [CONFIG.theme.text,CONFIG.theme.secondary,CONFIG.theme.accent][index%3];
+  }
+}
+function buildField() {
+  const field = $("field");
+  for (const [kind, count] of [["photo",CONFIG.density.photos],["message",CONFIG.density.messages]]) {
+    for (let i=0;i<count;i++) {
+      const isPhoto = kind === "photo";
+      const card = isPhoto ? makeCard() : null;
+      const node = isPhoto ? card.button : document.createElement("span");
+      node.classList.add("slot");
+      if (!isPhoto) node.classList.add("message");
+      else node.tabIndex = -1;
+      const slot = {
+        card,node,i,kind,phase:random()*TAU,
+        side:i%2 ? 1 : -1,
+        band:Math.floor(i/2),
+        z:5.0+(i%6)*.91,
+        fall:random()*.25,
+        speed:.87+random()*.25,
+        tilt:(random()-.5)*18
+      };
+      slots.push(slot);
+      setSlotContent(slot);
+      field.append(node);
+    }
+  }
+}
+function drawField(dt) {
+  const compact = width < 680;
+  const interior = height > 510;
+  const focal = Math.min(width, height) * 1.23;
+  slotClock += dt;
+  for (const slot of slots) {
+    const photo = Boolean(slot.card);
+    const shown = compact ? (photo ? 6 : 6) : (photo ? (low ? 6 : 8) : (low ? 8 : 10));
+    if (slot.i >= shown) {
+      if (!slot.node.hidden) slot.node.hidden = true;
+      continue;
+    }
+    if (slot.node.hidden) slot.node.hidden = false;
+    if (dt) {
+      slot.z -= CONFIG.motion.depthSpeed * slot.speed * dt;
+      slot.fall += CONFIG.motion.fallSpeed * dt;
+      if (slot.z <= NEAR) {
+        slot.z = FAR;
+        slot.fall = 0;
+        setSlotContent(slot);
+      }
+    }
+    const depth = slot.z;
+    const perspective = focal / depth;
+    const glide = Math.sin(slotClock*.33+slot.phase)*.24;
+    const side = slot.side;
+    const xFraction = compact
+      ? (slot.band % 2 ? .30 : .36)
+      : (photo ? [.295,.36,.345,.255][slot.band%4] : [.23,.29,.28,.22,.32][slot.band%5]);
+    const yFraction = compact
+      ? (photo ? [-.27,.18,.31][slot.band%3] : [-.16,.26,-.33][slot.band%3])
+      : (photo ? [-.21,.02,.24,-.31][slot.band%4] : [-.28,-.11,.13,.26,.33][slot.band%5]);
+    const laneDepth = photo ? 7.0 : 7.4;
+    const xWorld = xFraction * width * laneDepth / focal * side;
+    const yWorld = (yFraction + (compact ? side*.024 : 0)) * height * laneDepth / focal;
+    const zoom = camera.zoom;
+    let x = width/2 + (xWorld + glide - camera.x * 1.8) * perspective*zoom;
+    const y = height/2 + (yWorld+slot.fall-.43 - camera.y*1.4) * perspective*zoom;
+    const size = (compact ? (photo?.61:.69) : (photo?1.02:.82)) * 6.9 / depth * zoom;
+    if (compact && !photo) x=clamp(x,100*size+8,width-100*size-8);
+    const edge = clamp(Math.min(x+25,width+25-x,y-36,height-y-42)/43,0,1);
+    const dissolve = clamp((depth-NEAR)/1.1,0,1)*clamp((FAR-depth)/1.55,0,1);
+    const focalArea = Math.abs(x-width/2) < width*(compact?.30:.185) &&
+      Math.abs(y-height*.44) < height*(interior?.195:.17);
+    let opacity = dissolve * edge * (focalArea ? (photo?.14:.12) : photo?.95:.86);
+    slot.screenX=x;
+    slot.screenY=y;
+    slot.screenSize=size;
+    if (!photo) {
+      // Làm mờ dần lời nhắn khi đến gần bưu ảnh hoặc lời nhắn phía trước.
+      for (const other of slots) {
+        if (other===slot) break;
+        if (other.node.hidden || !(other.screenOpacity>.22)) continue;
+        const dx=Math.abs(x-other.screenX), dy=Math.abs(y-other.screenY);
+        const marginX=78*size+62*other.screenSize;
+        const marginY=23*size+(other.card?53:23)*other.screenSize;
+        const proximity=clamp((marginX-dx)/36,0,1)*clamp((marginY-dy)/28,0,1);
+        opacity*=1-.84*proximity;
+      }
+      opacity*=clamp((Math.min(x,width-x)-65*size+10)/36,0,1);
+    }
+    slot.screenOpacity=opacity;
+    const turn = (photo ? 1 : .2) * (slot.tilt + Math.sin(slotClock*CONFIG.motion.rotationSpeed+slot.phase)*8);
+    slot.node.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) translate(-50%,-50%) scale(" +
+      size.toFixed(3) + ") rotate(" + turn.toFixed(2) + "deg)" +
+      (photo ? " perspective(650px) rotateY(" + (side*10 + 6*Math.sin(slotClock*.2+slot.phase)).toFixed(2) + "deg)" : "");
+    slot.node.style.opacity = opacity.toFixed(3);
+    slot.node.style.zIndex = Math.round(120 - depth*8);
+    if (photo) slot.node.style.pointerEvents = opacity > .32 && !focalArea ? "auto" : "none";
+  }
+}
+
+// Hạt bokeh được vẽ sẵn, rồi tái sử dụng trong tất cả các cảnh.
+function createGlow(color) {
+  const stamp = document.createElement("canvas");
+  stamp.width = stamp.height = 64;
+  const paint = stamp.getContext("2d");
+  const glow = paint.createRadialGradient(32,32,0,32,32,32);
+  glow.addColorStop(0,color+"b0"); glow.addColorStop(.24,color+"53"); glow.addColorStop(1,color+"00");
+  paint.fillStyle = glow; paint.fillRect(0,0,64,64);
+  return stamp;
+}
+const glowSprites = [createGlow(CONFIG.theme.primary),createGlow(CONFIG.theme.accent),createGlow(CONFIG.theme.text)];
+const atmosphere = Array.from({length:CONFIG.density.atmosphere},(_,i) => ({
+  x: random(), y: random(), depth:.2 + random()*.8,
+  seed:random()*TAU, speed:.008+random()*.019,
+  kind:i%17===0 ? "bokeh" : i%19===0 ? "heart" : i%5===0 ? "gold" : "snow"
+}));
+function drawAtmosphere(dt) {
+  const count = low ? Math.ceil(atmosphere.length*.56) : atmosphere.length;
+  for (let i=0;i<count;i++) {
+    const particle = atmosphere[i];
+    const {kind,depth,seed} = particle;
+    if (dt) particle.y = (particle.y + dt*particle.speed*(.4+depth)) % 1;
+    if ((kind==="bokeh" && !CONFIG.effects.bokeh) || (kind==="heart" && !CONFIG.effects.hearts) ||
+        (kind==="snow" && !CONFIG.effects.snow)) continue;
+    const x = particle.x*width + Math.sin(elapsed*.35+seed)*depth*15 + camera.x*8*depth;
+    const y = particle.y*(height+44)-22 + camera.y*5*depth;
+    const twinkle = .69 + .29*Math.sin(elapsed*.9+seed);
+    ctx.globalAlpha = depth*twinkle*.78;
+    if (kind === "bokeh") {
+      const radius=18+48*depth;
+      ctx.drawImage(glowSprites[i%3],x-radius,y-radius,radius*2,radius*2);
+    } else if (kind === "heart") {
+      ctx.fillStyle = CONFIG.theme.primary;
+      ctx.font = 5+depth*7 + "px Georgia";
+      ctx.fillText("♥",x,y);
+    } else {
+      ctx.fillStyle = kind==="gold" ? CONFIG.theme.accent : CONFIG.theme.text;
+      const radius=.45+depth*1.25;
+      ctx.beginPath(); ctx.arc(x,y,radius,0,TAU); ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+}
+
+const treePoints = Array.from({length:CONFIG.density.treeParticles},(_,i)=>{
+  const t = random(), angle = random()*TAU;
+  const tier = 1 + .18*Math.sin(t*TAU*5-1.2);
+  const radius = (1-t)*1.34*tier*(.62+.38*Math.sqrt(random()));
+  return {
+    x:radius*Math.cos(angle),y:2.94*(1-t),z:radius*Math.sin(angle),
+    scatterX:(random()-.5)*5.5,scatterY:(random()-.5)*4.3,scatterZ:(random()-.5)*3.5,
+    phase:random()*TAU,color:i%7===0?2:i%3===0?1:0
+  };
+});
+const ribbon = Array.from({length:460},(_,i)=>{
+  const t=i/459, angle=t*TAU*5.35, radius=(1-t)*1.40+.035;
+  return {x:radius*Math.cos(angle),y:2.96*(1-t),z:radius*Math.sin(angle)};
+});
+const ornaments = Array.from({length:36},(_,i)=>{
+  const t=.04+i/40, angle=i*2.39996, radius=(1-t)*(1.34+.15*Math.sin(t*TAU*5-1.2));
+  return {x:radius*Math.cos(angle),y:2.94*(1-t),z:radius*Math.sin(angle),color:i%3};
+});
+const presents = [
+  {x:-.95,z:.48,size:.39,color:"#d4839f"},
+  {x:-.48,z:.93,size:.31,color:"#e8b6bc"},
+  {x:.86,z:.70,size:.43,color:"#af547d"},
+  {x:.40,z:.93,size:.27,color:"#e2a2ae"},
+  {x:1.13,z:-.08,size:.28,color:"#e3b08c"}
+].map(gift=>{
+  const s=gift.size/2, y=3.05, h=gift.size*.85;
+  gift.vertices=[
+    [gift.x-s,y-h,gift.z-s],[gift.x+s,y-h,gift.z-s],[gift.x+s,y-h,gift.z+s],[gift.x-s,y-h,gift.z+s],
+    [gift.x-s,y,gift.z-s],[gift.x+s,y,gift.z-s],[gift.x+s,y,gift.z+s],[gift.x-s,y,gift.z+s]
+  ].map(point=>({source:point,target:{}}));
+  gift.faces=[[0,1,2,3],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].map(indices=>({indices,depth:0}));
+  return gift;
+});
+const treePaint = {yaw:0,pitch:0,scale:1,cx:0,top:0};
+const projected = {};
+// X, Y, Z được xoay quanh gốc rồi chia theo khoảng cách camera.
+function projectTree(x,y,z,out) {
+  const a=treePaint, h=y-1.5;
+  const worldX=x*a.cosYaw-z*a.sinYaw;
+  const worldZ=x*a.sinYaw+z*a.cosYaw;
+  const worldY=h*a.cosPitch-worldZ*a.sinPitch;
+  const depth=7+h*a.sinPitch+worldZ*a.cosPitch;
+  const perspective=7/depth;
+  out.x=a.cx+worldX*a.scale*perspective;
+  out.y=a.top+1.5*a.scale+worldY*a.scale*perspective;
+  out.scale=perspective;
+  out.depth=depth;
+  return out;
+}
+function drawGift(gift) {
+  for (const vertex of gift.vertices) projectTree(...vertex.source,vertex.target);
+  for (const face of gift.faces) {
+    face.depth=0;
+    for (const index of face.indices) face.depth+=gift.vertices[index].target.depth;
+  }
+  gift.faces.sort((a,b)=>b.depth-a.depth);
+  for (const {indices} of gift.faces) {
+    const a=gift.vertices[indices[0]].target, b=gift.vertices[indices[1]].target;
+    const c=gift.vertices[indices[2]].target, d=gift.vertices[indices[3]].target;
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.lineTo(c.x,c.y); ctx.lineTo(d.x,d.y); ctx.closePath();
+    ctx.fillStyle=gift.color; ctx.fill();
+    ctx.strokeStyle="#663046";ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.moveTo((a.x+b.x)/2,(a.y+b.y)/2);ctx.lineTo((c.x+d.x)/2,(c.y+d.y)/2);
+    ctx.strokeStyle=CONFIG.theme.accent;ctx.lineWidth=Math.max(1.5,treePaint.scale*.034);ctx.stroke();
+  }
+}
+function drawTree() {
+  const a=treePaint;
+  const yaw=elapsed*.22+camera.x*1.6, pitch=.10+camera.y*.30;
+  a.cosYaw=Math.cos(yaw); a.sinYaw=Math.sin(yaw);
+  a.cosPitch=Math.cos(pitch); a.sinPitch=Math.sin(pitch);
+  a.cx=width*.5; a.top=Math.max(64,height*.135);
+  a.scale=Math.max(22,Math.min(width*.235,(height-a.top-(height<480?123:190))/3.2,153))*camera.zoom;
+  const progress = reduced ? 1 : clamp((elapsed-entryTime)/1.6,0,1);
+  const scatter = (1-progress)**3;
+  const count=low ? Math.min(treePoints.length,920) : treePoints.length;
+  const colors=[CONFIG.theme.primary,CONFIG.theme.secondary,CONFIG.theme.text];
+  ctx.globalAlpha=.4;
+  if (CONFIG.effects.glow) ctx.drawImage(glowSprites[0], a.cx-a.scale*2, a.top+a.scale*.25, a.scale*4,a.scale*3.8);
+  for (let i=0;i<count;i++) {
+    const p=treePoints[i];
+    const q=projectTree(p.x+p.scatterX*scatter,p.y+p.scatterY*scatter,p.z+p.scatterZ*scatter,projected);
+    const alpha=(.26+.60*(.5+.5*Math.sin(p.phase+elapsed*1.55)))*(.55+.45*progress);
+    const radius=clamp(a.scale*.010, .65,1.8)*q.scale;
+    ctx.globalAlpha=alpha;
+    ctx.fillStyle=colors[p.color];
+    ctx.fillRect(q.x,q.y,radius,radius);
+  }
+  ctx.fillStyle=CONFIG.theme.accent;
+  for (const p of ribbon) {
+    const q=projectTree(p.x,p.y,p.z,projected);
+    ctx.globalAlpha=progress*(q.depth<7?.91:.34);
+    const size=clamp(a.scale*.015,1.1,2.5)*q.scale;
+    ctx.fillRect(q.x,q.y,size,size);
+  }
+  for (const bulb of ornaments) {
+    const q=projectTree(bulb.x,bulb.y,bulb.z,projected);
+    const radius=Math.max(2.3,a.scale*.037)*q.scale;
+    ctx.globalAlpha=progress*(q.depth<7?.97:.46);
+    if (CONFIG.effects.glow) ctx.drawImage(glowSprites[bulb.color],q.x-radius*3,q.y-radius*3,radius*6,radius*6);
+    ctx.fillStyle=[CONFIG.theme.primary,CONFIG.theme.accent,CONFIG.theme.text][bulb.color];
+    ctx.beginPath();ctx.arc(q.x,q.y,radius,0,TAU);ctx.fill();
+    ctx.fillStyle="#fff5f8";ctx.beginPath();ctx.arc(q.x-radius*.23,q.y-radius*.29,radius*.24,0,TAU);ctx.fill();
+  }
+  ctx.globalAlpha=progress;
+  for (const gift of presents) drawGift(gift);
+  const star=projectTree(0,-.13,0,projected);
+  const radius=clamp(a.scale*.25,12,34);
+  if (CONFIG.effects.glow) ctx.drawImage(glowSprites[1],star.x-radius*2.2,star.y-radius*2.2,radius*4.4,radius*4.4);
+  ctx.beginPath();
+  for (let i=0;i<10;i++) {
+    const angle=i*Math.PI/5-Math.PI/2, distance=radius*(i%2?.38:1);
+    ctx.lineTo(star.x+Math.cos(angle)*distance,star.y+Math.sin(angle)*distance);
+  }
+  ctx.closePath();ctx.fillStyle=CONFIG.theme.accent;ctx.fill();
+  ctx.globalAlpha=1;
+}
+
+// Một vòng lặp chung. Ưu tiên giảm độ phân giải và số hạt khi thiết bị bỏ nhiều khung hình.
+function resize() {
+  width=shell.clientWidth; height=shell.clientHeight;
+  pixelRatio=Math.min(devicePixelRatio||1, low?1.15:1.75);
+  canvas.width=Math.round(width*pixelRatio);
+  canvas.height=Math.round(height*pixelRatio);
+  staticDirty=true;
+  requestFrame();
+}
+function requestFrame() {
+  if (!frame && !document.hidden) frame=requestAnimationFrame(render);
+}
+function render(now) {
+  frame=0;
+  if (document.hidden) return;
+  const period=lastTime ? now-lastTime : 16.7;
+  if (low && period<30 && !staticDirty && !reduced) {
+    requestFrame();
+    return;
+  }
+  lastTime=now;
+  const dt=Math.min(period/1000,.055);
+  if (CONFIG.quality==="auto" && !low && !reduced && elapsed>2 && elapsed<18) {
+    measuredFrames++;
+    if (period>24) badFrames++;
+    if (measuredFrames>=75) {
+      if (badFrames/measuredFrames>.38) {low=true;resize();}
+      measuredFrames=0;badFrames=0;
+    }
+  }
+  const animate = !reduced;
+  elapsed += animate ? dt : 0;
+  if (CONFIG.motion.autoCameraMotion && (now-camera.lastInput>2400)) {
+    camera.targetX=animate && CONFIG.effects.parallax ? Math.sin(elapsed*.29)*.11 : 0;
+    camera.targetY=animate && CONFIG.effects.parallax ? Math.cos(elapsed*.23)*.07 : 0;
+    camera.targetZoom=1;
+  }
+  const ease=animate ? 1-Math.exp(-dt*6) : 1;
+  camera.x+=(camera.targetX-camera.x)*ease;
+  camera.y+=(camera.targetY-camera.y)*ease;
+  camera.zoom+=(camera.targetZoom-camera.zoom)*ease;
+  if (ctx && (animate || staticDirty)) {
+    ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+    ctx.clearRect(0,0,width,height);
+    drawAtmosphere(animate?dt:0);
+    if (scene==="tree") drawTree();
+  }
+  if (scene==="infinite" && (animate || staticDirty)) drawField(animate && CONFIG.effects.infiniteMotion?dt:0);
+  staticDirty=false;
+  if (animate) requestFrame();
+}
+function invalidate() {
+  staticDirty=true;
+  requestFrame();
+}
+function switchScene(next) {
+  scene=CONFIG.scenes[next] ? next : "infinite";
+  for (const id of Object.keys(CONFIG.scenes)) $(id).hidden=(id!==scene);
+  for (const button of document.querySelectorAll("[data-scene]")) {
+    if (button.dataset.scene===scene) button.setAttribute("aria-current","true");
+    else button.removeAttribute("aria-current");
+  }
+  if (scene==="memories") buildGallery();
+  entryTime=elapsed;
+  camera.x=camera.y=camera.targetX=camera.targetY=0;
+  camera.zoom=camera.targetZoom=1;
+  invalidate();
+}
+for (const button of document.querySelectorAll("[data-scene]")) {
+  button.addEventListener("click",()=>switchScene(button.dataset.scene));
+}
+window.addEventListener("resize",resize,{passive:true});
+if (window.visualViewport) visualViewport.addEventListener("resize",resize,{passive:true});
+mediaMotion.addEventListener("change",event=>{reduced=event.matches;invalidate();});
+document.addEventListener("visibilitychange",()=>{
+  if (document.hidden) {
+    cancelAnimationFrame(frame);
+    frame=lastTime=0;
+  } else invalidate();
+});
+
+let suppressClickUntil=0;
+function bindGestures(stage) {
+  const pointers=new Map();
+  let dragDistance=0;
+  function distance() {
+    const points=[...pointers.values()];
+    return points.length===2 ? Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y) : 0;
+  }
+  stage.addEventListener("pointerdown",event=>{
+    if (event.button!==0 || pointers.size>=2) return;
+    if (!pointers.size) dragDistance=0;
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if (!event.target.closest("button")) stage.setPointerCapture(event.pointerId);
+    camera.lastInput=performance.now();
+  });
+  stage.addEventListener("pointermove",event=>{
+    const previous=pointers.get(event.pointerId);
+    if (!previous) {
+      if (event.pointerType==="mouse" && !event.buttons && CONFIG.effects.parallax && !reduced) {
+        camera.targetX=(event.clientX/width-.5)*.45;
+        camera.targetY=(event.clientY/height-.5)*.30;
+        camera.lastInput=performance.now();
+      }
+      return;
+    }
+    const oldDistance=distance();
+    const dx=event.clientX-previous.x, dy=event.clientY-previous.y;
+    previous.x=event.clientX;previous.y=event.clientY;
+    dragDistance+=Math.hypot(dx,dy);
+    if (dragDistance>7 && !stage.hasPointerCapture(event.pointerId)) stage.setPointerCapture(event.pointerId);
+    if (pointers.size===2 && oldDistance>0) {
+      camera.targetZoom=clamp(camera.targetZoom*distance()/oldDistance,.74,1.32);
+    } else {
+      camera.targetX=clamp(camera.targetX-dx/260,-1,1);
+      camera.targetY=clamp(camera.targetY+dy/240,-.72,.72);
+    }
+    camera.lastInput=performance.now();
+    invalidate();
+  });
+  function release(event) {
+    if (!pointers.delete(event.pointerId)) return;
+    if (dragDistance>7) suppressClickUntil=performance.now()+280;
+    camera.lastInput=performance.now();
+  }
+  stage.addEventListener("pointerup",release);
+  stage.addEventListener("pointercancel",release);
+  stage.addEventListener("lostpointercapture",release);
+  stage.addEventListener("pointerleave",event=>{
+    if (!stage.hasPointerCapture(event.pointerId)) release(event);
+  });
+  stage.addEventListener("wheel",event=>{
+    if (event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    camera.targetZoom=clamp(camera.targetZoom*Math.exp(-event.deltaY*.0012),.74,1.32);
+    camera.lastInput=performance.now();
+    invalidate();
+  },{passive:false});
+}
+bindGestures($("infinite"));
+bindGestures($("tree"));
+
+const letterDialog=$("letter-dialog");
+const envelope=$("envelope");
+let letterTimer=0;
+envelope.addEventListener("click",()=>{
+  if (letterTimer || letterDialog.open) return;
+  envelope.classList.add("open");
+  letterTimer=setTimeout(()=>{
+    letterTimer=0;
+    if (scene==="letter") letterDialog.showModal();
+    else envelope.classList.remove("open");
+  },reduced?0:560);
+});
+$("close-letter").addEventListener("click",()=>letterDialog.close());
+letterDialog.addEventListener("close",()=>envelope.classList.remove("open"));
+
+const viewer=$("viewer");
+let currentPhoto=0, slideshow=0, touchStart=null;
+function updateViewer(index) {
+  currentPhoto=(index+photos.length)%photos.length;
+  bindPhoto($("viewer-image"),photos[currentPhoto]);
+  $("viewer-caption").textContent=$("viewer-image").alt;
+  $("photo-index").textContent=number(currentPhoto)+" / "+String(photos.length).padStart(2,"0");
+  const image=$("viewer-image");
+  image.classList.remove("swap");
+  if (!reduced) {
+    void image.offsetWidth;
+    image.classList.add("swap");
+  }
+}
+function openViewer(index) {
+  updateViewer(index);
+  if (!viewer.open) viewer.showModal();
+}
+function movePhoto(delta) {updateViewer(currentPhoto+delta);}
+$("previous").addEventListener("click",()=>movePhoto(-1));
+$("next").addEventListener("click",()=>movePhoto(1));
+$("close-viewer").addEventListener("click",()=>viewer.close());
+$("slideshow").addEventListener("click",()=>{
+  if (slideshow) stopSlideshow();
+  else {
+    slideshow=setInterval(()=>{if (!document.hidden && viewer.open) movePhoto(1);}, CONFIG.slideshowSeconds*1000);
+    $("slideshow").setAttribute("aria-pressed","true");
+    $("slideshow").textContent="Dừng trình chiếu";
+  }
+});
+function stopSlideshow() {
+  clearInterval(slideshow);
+  slideshow=0;
+  $("slideshow").setAttribute("aria-pressed","false");
+  $("slideshow").textContent="Trình chiếu";
+}
+viewer.addEventListener("close",()=>{
+  stopSlideshow();
+  viewer.classList.remove("expanded");
+  $("viewer-fullscreen").setAttribute("aria-label","Ảnh toàn màn hình");
+  $("viewer-fullscreen").setAttribute("aria-pressed","false");
+});
+viewer.addEventListener("keydown",event=>{
+  if (event.key==="ArrowLeft" || event.key==="ArrowRight") {
+    event.preventDefault();
+    movePhoto(event.key==="ArrowLeft"?-1:1);
+  }
+});
+const figure=$("viewer-figure");
+figure.addEventListener("pointerdown",event=>{
+  if (event.pointerType!=="touch" || !event.isPrimary) return;
+  touchStart={id:event.pointerId,x:event.clientX,y:event.clientY};
+  figure.setPointerCapture(event.pointerId);
+});
+figure.addEventListener("pointerup",event=>{
+  if (!touchStart || event.pointerId!==touchStart.id) return;
+  const dx=event.clientX-touchStart.x;
+  if (Math.abs(dx)>38 && Math.abs(dx)>Math.abs(event.clientY-touchStart.y)*1.3) movePhoto(dx<0?1:-1);
+  touchStart=null;
+});
+figure.addEventListener("pointercancel",()=>{touchStart=null;});
+for (const dialog of [viewer,letterDialog]) {
+  let startedOutside=false;
+  dialog.addEventListener("pointerdown",event=>{startedOutside=event.target===dialog;});
+  dialog.addEventListener("click",event=>{if (startedOutside && event.target===dialog) dialog.close();});
+}
+const viewerFullscreen=$("viewer-fullscreen");
+viewerFullscreen.hidden=false;
+viewerFullscreen.setAttribute("aria-pressed","false");
+viewerFullscreen.addEventListener("click",()=>{
+  const expanded=viewer.classList.toggle("expanded");
+  viewerFullscreen.setAttribute("aria-pressed",String(expanded));
+  viewerFullscreen.setAttribute("aria-label",expanded?"Thu nhỏ ảnh":"Ảnh toàn màn hình");
+});
+const fullscreen=$("fullscreen");
+if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+  fullscreen.hidden=false;
+  fullscreen.addEventListener("click",async()=>{
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch { /* Có thể bị chặn khi trang nằm trong iframe. */ }
+  });
+  document.addEventListener("fullscreenchange",()=>{
+    fullscreen.setAttribute("aria-label",document.fullscreenElement?"Thoát toàn màn hình":"Toàn màn hình");
+  });
+}
+
+// Thử phát ngay, sau đó thử lại khi có tương tác nếu trình duyệt chặn.
+const music=$("music");
+const musicButton=$("music-toggle");
+let audioWanted=false, audioToken=0, fadeTimer=0;
+music.loop=CONFIG.musicLoop;
+music.volume=0;
+function updateMusicButton() {
+  musicButton.setAttribute("aria-pressed", String(audioWanted));
+  const label=audioWanted?"Tắt nhạc":"Bật nhạc";
+  musicButton.setAttribute("aria-label",label);
+  musicButton.title=label;
+}
+function fadeMusic(target,finish) {
+  clearInterval(fadeTimer);
+  const from=music.volume, start=performance.now();
+  fadeTimer=setInterval(()=>{
+    const ratio=clamp((performance.now()-start)/720,0,1);
+    music.volume=from+(target-from)*ratio;
+    if (ratio>=1) {clearInterval(fadeTimer);fadeTimer=0;finish?.();}
+  },30);
+}
+async function playMusic() {
+  const attempt=++audioToken;
+  audioWanted=true;
+  updateMusicButton();
+  try {
+    await music.play();
+    if (attempt===audioToken && audioWanted) fadeMusic(clamp(CONFIG.musicVolume,0,1));
+  } catch {
+    if (attempt!==audioToken) return;
+    audioWanted=false;
+    updateMusicButton();
+  }
+}
+musicButton.addEventListener("click",()=>{
+  if (!audioWanted) {playMusic();return;}
+  audioWanted=false;
+  const attempt=++audioToken;
+  fadeMusic(0,()=>{if (attempt===audioToken) music.pause();});
+  updateMusicButton();
+});
+// Chỉ hiện nút điều khiển nhỏ sau khi nhạc đã phát.
+const firstInteraction = new AbortController();
+function retryMusic() {
+  if (music.paused && !music.error) playMusic();
+}
+music.addEventListener("playing",()=>{
+  firstInteraction.abort();
+  musicButton.hidden=false;
+},{once:true});
+music.addEventListener("error",()=>{
+  audioWanted=false;
+  ++audioToken;
+  clearInterval(fadeTimer);
+  musicButton.hidden=true;
+  updateMusicButton();
+});
+music.addEventListener("ended",()=>{audioWanted=false;updateMusicButton();});
+if (CONFIG.musicPath) {
+  for (const event of ["click","touchend","keydown"]) {
+    document.addEventListener(event,retryMusic,{capture:true,passive:true,signal:firstInteraction.signal});
+  }
+  music.preload="auto";
+  music.src=CONFIG.musicPath;
+  playMusic();
+
+}
+
+buildField();
+switchScene(scene);
+resize();
+</script>
+</body>
+</html>
+
+
+
+
+
